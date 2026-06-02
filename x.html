@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QCM — Maîtrise de la Contamination Microbienne</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d0f14;
+  --surface: #151820;
+  --surface2: #1e222e;
+  --surface3: #252a38;
+  --accent: #4f8ef7;
+  --accent2: #7c5af6;
+  --green: #2ecc8a;
+  --red: #f05252;
+  --orange: #f59e0b;
+  --text: #e8eaf2;
+  --text2: #8b91a8;
+  --text3: #555c75;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --radius: 12px;
+  --radius-lg: 20px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ---- HEADER ---- */
+#header {
+  background: linear-gradient(135deg, #0d1220 0%, #141828 50%, #0d0f14 100%);
+  border-bottom: 1px solid var(--border2);
+  padding: 2rem 2rem 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(20px);
+}
+
+#header h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(18px, 2.5vw, 26px);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: linear-gradient(90deg, #4f8ef7, #7c5af6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.75rem;
+}
+
+#header p {
+  font-size: 13px;
+  color: var(--text2);
+}
+
+.progress-wrap {
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.progress-track {
+  flex: 1;
+  height: 4px;
+  background: var(--surface3);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 2px;
+  transition: width 0.4s cubic-bezier(.4,0,.2,1);
+}
+
+.progress-label {
+  font-size: 12px;
+  color: var(--text3);
+  white-space: nowrap;
+  min-width: 90px;
+  text-align: right;
+}
+
+/* ---- THEME TABS ---- */
+#theme-bar {
+  display: flex;
+  gap: 6px;
+  padding: 1rem 2rem;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  scrollbar-width: none;
+}
+#theme-bar::-webkit-scrollbar { display: none; }
+
+.theme-tab {
+  flex-shrink: 0;
+  font-size: 12px;
+  padding: 5px 14px;
+  border-radius: 100px;
+  border: 1px solid var(--border2);
+  background: transparent;
+  color: var(--text2);
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'DM Sans', sans-serif;
+  white-space: nowrap;
+}
+.theme-tab:hover { border-color: var(--accent); color: var(--accent); }
+.theme-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* ---- MAIN LAYOUT ---- */
+#main {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 0;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem;
+  gap: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  #main { grid-template-columns: 1fr; }
+  #sidebar { display: none; }
+  #header, #theme-bar { padding-left: 1rem; padding-right: 1rem; }
+  #main { padding: 1rem; }
+}
+
+/* ---- QUESTION CARD ---- */
+.q-card {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  margin-bottom: 1rem;
+  transition: border-color 0.2s;
+}
+
+.q-card.answered-correct { border-color: rgba(46,204,138,0.35); }
+.q-card.answered-wrong { border-color: rgba(240,82,82,0.35); }
+
+.q-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 1rem;
+}
+
+.q-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  background: rgba(79,142,247,0.1);
+  border: 1px solid rgba(79,142,247,0.2);
+  padding: 3px 10px;
+  border-radius: 100px;
+}
+
+.q-theme-badge {
+  font-size: 11px;
+  color: var(--text3);
+  border: 1px solid var(--border);
+  padding: 3px 10px;
+  border-radius: 100px;
+  background: var(--surface2);
+}
+
+.q-text {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 1.25rem;
+  line-height: 1.55;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border2);
+  background: var(--surface2);
+  cursor: pointer;
+  transition: all 0.18s;
+  font-size: 13.5px;
+  color: var(--text2);
+  line-height: 1.45;
+  text-align: left;
+  width: 100%;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.option:hover:not(:disabled) {
+  border-color: rgba(79,142,247,0.4);
+  background: rgba(79,142,247,0.06);
+  color: var(--text);
+}
+
+.option:disabled { cursor: default; }
+
+.option.selected {
+  border-color: var(--accent);
+  background: rgba(79,142,247,0.08);
+  color: var(--text);
+}
+
+.option.correct {
+  border-color: var(--green);
+  background: rgba(46,204,138,0.08);
+  color: #a8f0d2;
+}
+
+.option.wrong {
+  border-color: var(--red);
+  background: rgba(240,82,82,0.08);
+  color: #faa5a5;
+}
+
+.opt-letter {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: var(--surface3);
+  color: var(--text3);
+  transition: all 0.18s;
+}
+
+.option.selected .opt-letter { background: var(--accent); color: #fff; }
+.option.correct .opt-letter { background: var(--green); color: #fff; }
+.option.wrong .opt-letter { background: var(--red); color: #fff; }
+
+.feedback {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  line-height: 1.55;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.feedback.correct {
+  background: rgba(46,204,138,0.08);
+  border: 1px solid rgba(46,204,138,0.2);
+  color: #a8f0d2;
+}
+
+.feedback.wrong {
+  background: rgba(240,82,82,0.08);
+  border: 1px solid rgba(240,82,82,0.2);
+  color: #faa5a5;
+}
+
+.feedback-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ---- NAVIGATION ---- */
+#nav-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+button.btn {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 9px 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border2);
+  background: var(--surface2);
+  color: var(--text2);
+  cursor: pointer;
+  transition: all 0.18s;
+}
+
+button.btn:hover { background: var(--surface3); color: var(--text); border-color: var(--border2); }
+button.btn:disabled { opacity: 0.3; cursor: not-allowed; }
+button.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.btn.primary:hover { background: #3a7de8; }
+button.btn.danger { background: rgba(124,90,246,0.15); border-color: rgba(124,90,246,0.4); color: #b09af7; }
+
+#nav-info {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--text3);
+}
+
+/* ---- SIDEBAR ---- */
+#sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  position: sticky;
+  top: 110px;
+  height: fit-content;
+}
+
+.side-card {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+}
+
+.side-card h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text2);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 1rem;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  font-size: 13px;
+  border-bottom: 1px solid var(--border);
+}
+.stat-row:last-child { border-bottom: none; }
+.stat-row .label { color: var(--text2); }
+.stat-row .val { font-weight: 600; }
+.val.green { color: var(--green); }
+.val.red { color: var(--red); }
+.val.accent { color: var(--accent); }
+
+.q-nav-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 4px;
+  max-height: 200px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--surface3) transparent;
+}
+
+.q-nav-btn {
+  aspect-ratio: 1;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  color: var(--text3);
+  font-size: 10px;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.q-nav-btn:hover { border-color: var(--accent); color: var(--accent); }
+.q-nav-btn.current { border-color: var(--accent); background: rgba(79,142,247,0.15); color: var(--accent); }
+.q-nav-btn.ok { background: rgba(46,204,138,0.15); border-color: rgba(46,204,138,0.3); color: var(--green); }
+.q-nav-btn.ko { background: rgba(240,82,82,0.15); border-color: rgba(240,82,82,0.3); color: var(--red); }
+
+/* ---- SCORE SCREEN ---- */
+#score-screen {
+  display: none;
+  padding: 3rem 2rem;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.score-hero {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.score-hero .big-num {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(64px, 12vw, 96px);
+  font-weight: 800;
+  line-height: 1;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.score-hero .pct {
+  font-size: 18px;
+  color: var(--text2);
+  margin-top: 0.25rem;
+}
+
+.score-hero .verdict {
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  margin-top: 0.5rem;
+}
+
+.stats-trio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 2.5rem;
+}
+
+.stat-box {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  text-align: center;
+}
+
+.stat-box .num {
+  font-family: 'Syne', sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 0.35rem;
+}
+
+.stat-box .lbl {
+  font-size: 12px;
+  color: var(--text3);
+}
+
+.theme-breakdown {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.theme-breakdown h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text2);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 1.25rem;
+}
+
+.tb-row {
+  margin-bottom: 14px;
+}
+
+.tb-row:last-child { margin-bottom: 0; }
+
+.tb-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 5px;
+  font-size: 13px;
+}
+
+.tb-name { color: var(--text2); }
+.tb-score { font-weight: 600; }
+
+.tb-bar-bg {
+  height: 5px;
+  background: var(--surface3);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.tb-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.8s cubic-bezier(.4,0,.2,1);
+}
+
+.score-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ---- LANDING ---- */
+#landing {
+  max-width: 700px;
+  margin: 4rem auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+#landing h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(28px, 5vw, 48px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1px;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, #fff 30%, #8b91a8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+#landing p {
+  font-size: 15px;
+  color: var(--text2);
+  max-width: 500px;
+  margin: 0 auto 2rem;
+  line-height: 1.65;
+}
+
+.chapters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+  margin-bottom: 2.5rem;
+  text-align: left;
+}
+
+.chapter-chip {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--text2);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.chapter-chip span.dot {
+  width: 6px;
+  height: 6px;
+  min-width: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  margin-top: 6px;
+}
+
+.start-options {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+</style>
+</head>
+<body>
+
+<!-- LANDING PAGE -->
+<div id="landing">
+  <h2>QCM Microbiologie<br>Maîtrise de la Contamination</h2>
+  <p>80 questions couvrant la totalité du cours MICRO_4 — conservation, BPH, méthode des 5M, nettoyage &amp; désinfection, et analyse microbiologique.</p>
+
+  <div class="chapters-grid" id="chapters-grid"></div>
+
+  <div class="start-options">
+    <button class="btn primary" onclick="startQuiz('all')" style="font-size:15px;padding:12px 32px;">Tout le cours (80 Q)</button>
+    <button class="btn" onclick="startQuiz('random')" style="font-size:15px;padding:12px 32px;">Mode aléatoire</button>
+  </div>
+</div>
+
+<!-- QUIZ AREA -->
+<div id="quiz-area" style="display:none;">
+  <div id="header">
+    <h1>QCM — Maîtrise de la Contamination Microbienne</h1>
+    <p id="header-sub">Cours MICRO_4 · Hygiène, Nettoyage &amp; Désinfection</p>
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" id="prog-fill"></div></div>
+      <div class="progress-label" id="prog-label">0 / 80</div>
+    </div>
+  </div>
+
+  <div id="theme-bar"></div>
+
+  <div id="main">
+    <div id="qcontent">
+      <div id="q-container"></div>
+      <div id="nav-bar">
+        <button class="btn" id="btn-prev" onclick="go(-1)">← Précédent</button>
+        <button class="btn" id="btn-next" onclick="go(1)">Suivant →</button>
+        <button class="btn danger" id="btn-finish" onclick="showScore()">Terminer &amp; voir le score</button>
+        <div id="nav-info"></div>
+      </div>
+    </div>
+    <div id="sidebar">
+      <div class="side-card">
+        <h3>Statistiques</h3>
+        <div class="stat-row"><span class="label">Correctes</span><span class="val green" id="stat-ok">0</span></div>
+        <div class="stat-row"><span class="label">Incorrectes</span><span class="val red" id="stat-ko">0</span></div>
+        <div class="stat-row"><span class="label">Non répondues</span><span class="val accent" id="stat-skip">—</span></div>
+        <div class="stat-row"><span class="label">Score actuel</span><span class="val accent" id="stat-pct">—</span></div>
+      </div>
+      <div class="side-card">
+        <h3>Navigation rapide</h3>
+        <div class="q-nav-grid" id="q-nav-grid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCORE SCREEN -->
+<div id="score-screen">
+  <div class="score-hero">
+    <div class="big-num" id="s-score"></div>
+    <div class="pct" id="s-pct"></div>
+    <div class="verdict" id="s-verdict"></div>
+  </div>
+  <div class="stats-trio">
+    <div class="stat-box"><div class="num green" id="s-ok"></div><div class="lbl">Correctes</div></div>
+    <div class="stat-box"><div class="num red" id="s-ko"></div><div class="lbl">Incorrectes</div></div>
+    <div class="stat-box"><div class="num" style="color:var(--text3)" id="s-skip"></div><div class="lbl">Ignorées</div></div>
+  </div>
+  <div class="theme-breakdown" id="theme-breakdown"></div>
+  <div class="score-actions">
+    <button class="btn primary" onclick="restartQuiz()" style="font-size:14px;padding:11px 28px;">Recommencer</button>
+    <button class="btn" onclick="reviewWrong()" style="font-size:14px;padding:11px 28px;">Réviser les erreurs</button>
+    <button class="btn" onclick="goLanding()" style="font-size:14px;padding:11px 28px;">Accueil</button>
+  </div>
+</div>
+
+<script>
+const THEMES = {
+  "Conservation — froid": [
+    {q:"Sur quoi repose la maîtrise de la croissance microbienne selon le cours ?",opts:["Un seul principe : la destruction","Deux principes : maîtrise du développement et maîtrise de la contamination","Trois principes : froid, chaleur, chimie","Un seul principe : la filtration"],ans:1,exp:"La maîtrise repose sur deux principes : inhiber/détruire les micro-organismes (techniques de conservation) ET maîtriser les sources de contamination (matières premières, locaux, équipements, personnel)."},
+    {q:"Que signifie 'conserver un aliment' selon le cours ?",opts:["Le détruire complètement","Éviter ou retarder son altération microbienne","Augmenter sa durée de vie indéfiniment","Le transformer chimiquement"],ans:1,exp:"Conserver un aliment = éviter ou retarder son altération microbienne."},
+    {q:"La réfrigération (0–4°C) permet :",opts:["De détruire tous les micro-organismes","De détruire les toxines uniquement","De limiter la multiplication des micro-organismes (conservation court/moyen terme)","De stériliser l'aliment"],ans:2,exp:"La réfrigération 0–4°C limite la multiplication des micro-organismes. Elle ne les détruit pas. Conservation à court ou moyen terme."},
+    {q:"Après retour à température favorable, que se passe-t-il avec les micro-organismes réfrigérés ?",opts:["Ils meurent définitivement","Ils reprennent leur développement","Ils restent inhibés","Ils produisent plus de toxines qu'avant"],ans:1,exp:"Le froid ne détruit pas — dès que la température redevient favorable, les micro-organismes reprennent leur développement."},
+    {q:"La congélation à -18°C :",opts:["Détruit tous les micro-organismes","Détruit les toxines","Inhibe la multiplication et abaisse l'Aw (conservation long terme)","Stérilise l'aliment"],ans:2,exp:"La congélation (-18°C et moins) inhibe la multiplication et baisse l'activité de l'eau (Aw) — conservation à long terme, sans destruction microbienne."},
+    {q:"Quelle est la plage de température de la surgélation ?",opts:["-4°C à -10°C","-10°C à -18°C","-30°C à -50°C","0°C à -4°C"],ans:2,exp:"La surgélation se fait entre -30°C et -50°C, plus rapide que la congélation classique."},
+  ],
+  "Conservation — chaleur": [
+    {q:"La pasteurisation chauffe le produit entre :",opts:["100°C et 130°C","60°C et 100°C","135°C et 150°C","50°C et 60°C"],ans:1,exp:"Pasteurisation : 60–100°C. Détruit la majorité des micro-organismes mais pas les bactéries thermorésistantes."},
+    {q:"Pourquoi faut-il un refroidissement brusque après pasteurisation ?",opts:["Pour améliorer le goût","Les bactéries thermorésistantes ne sont pas éliminées","Pour économiser l'énergie","Pour changer la couleur du produit"],ans:1,exp:"Certaines bactéries thermorésistantes survivent à la pasteurisation. Un refroidissement rapide puis conservation à 4°C ou emballage sous vide empêchent leur prolifération."},
+    {q:"Le traitement UHT consiste en :",opts:["Chauffage à 60°C pendant 30 min","Chauffage 135–150°C pendant 1 à 5 secondes puis refroidissement rapide et conditionnement aseptique","Chauffage à 100°C pendant 10 min","Congélation puis décongélation rapide"],ans:1,exp:"UHT = Ultra Haute Température : 135–150°C pendant 1 à 5 secondes, refroidissement rapide + conditionnement aseptique (ex : lait, jus de fruits)."},
+    {q:"La stérilisation (T > 100°C) permet de :",opts:["Limiter la croissance microbienne","Détruire uniquement les bactéries gram+","Détruire tous les micro-organismes","Inhiber les moisissures uniquement"],ans:2,exp:"La stérilisation à T > 100°C détruit tous les micro-organismes, y compris les spores."},
+    {q:"Quelle technique de conservation par la chaleur est la plus douce ?",opts:["UHT","Stérilisation","Pasteurisation","Aucune différence"],ans:2,exp:"La pasteurisation (60–100°C) est la plus douce — elle ne détruit pas les bactéries thermorésistantes contrairement à la stérilisation (T>100°C) ou l'UHT (135–150°C)."},
+  ],
+  "Conservation — Aw / autres techniques": [
+    {q:"La lyophilisation repose sur :",opts:["Un chauffage à haute température","Une congélation + mise sous vide + sublimation de la glace (sans passer par l'état liquide)","L'ajout de sel en grande quantité","Un traitement par UV"],ans:1,exp:"Lyophilisation : congélation → vide → sublimation de la glace. Préserve les qualités organoleptiques mais coût élevé (ex : café soluble)."},
+    {q:"Pourquoi le sucrage et le salage conservent-ils les aliments ?",opts:["Ils augmentent le pH","Ils se lient aux molécules d'eau et les rendent indisponibles pour les micro-organismes","Ils détruisent directement les bactéries","Ils créent un milieu basique"],ans:1,exp:"Le sucre/sel dissous se lie aux molécules d'eau, réduisant l'Aw (activité de l'eau) et la rendant indisponible pour la croissance microbienne."},
+    {q:"Le séchage élimine :",opts:["Uniquement l'eau liée","L'eau libre et une partie de l'eau liée","Uniquement les micro-organismes","Les toxines microbiennes"],ans:1,exp:"Le séchage élimine l'eau libre et une partie de l'eau liée. La déshydratation va plus loin et abaisse l'Aw suffisamment pour interdire le développement de tous les micro-organismes."},
+    {q:"Dans les atmosphères modifiées, le CO2 joue le rôle de :",opts:["Gaz inerte","Bactericide","Bactériostatique","Antioxydant"],ans:2,exp:"Le CO2 est bactériostatique (inhibe la croissance). L'azote est inerte. Exemple : salade en sachet — 15% CO2 + 80% azote."},
+    {q:"La conservation en milieu acide (vinaigre) empêche la multiplication car :",opts:["Elle augmente la température","Le pH entre 2 et 3 est défavorable à la plupart des germes","Elle déshydrate les micro-organismes","Elle émet des UV"],ans:1,exp:"Le vinaigre abaisse le pH à 2–3 — milieu très acide défavorable à la multiplication de la plupart des germes (ex : cornichons)."},
+    {q:"La filtration stérilisante utilise des pores de dimension :",opts:["≤ 5 μm","≤ 0,5 μm","≤ 10 μm","≤ 50 μm"],ans:1,exp:"La filtration stérilisante utilise des supports avec pores ≤ 0,5 μm — dimension inférieure à celle des micro-organismes à retenir."},
+    {q:"Le fumage conserve les viandes et poissons grâce à :",opts:["La chaleur seule","L'action combinée déshydratation + antiseptiques de la fumée","Les UV émis","Le CO2 dégagé"],ans:1,exp:"Fumage = déshydratation + effet antimicrobien des antiseptiques de la fumée. Double action conservatrice."},
+    {q:"La destruction par effet physique (hautes pressions) utilise des pressions de :",opts:["1 à 10 MPa","10 à 50 MPa","100 à 300 MPa","500 à 1000 MPa"],ans:2,exp:"Des pressions de 100 à 300 MPa réduisent fortement le nombre de formes végétatives à température ambiante."},
+    {q:"Quel est l'inconvénient des rayonnements UV comme technique de conservation ?",opts:["Ils sont trop coûteux","Ils détruisent vitamines et nutriments","Ils ne tuent pas les bactéries","Ils augmentent l'humidité"],ans:1,exp:"Les rayonnements UV (et rayonnements γ, X) ont un effet négatif : destruction des vitamines et nutriments."},
+    {q:"Dans la fermentation, quelle molécule produite par les bactéries améliore la conservation ?",opts:["L'alcool","L'acide","L'acide ou l'alcool (selon bactéries ou levures)","L'eau"],ans:2,exp:"Les bactéries produisent de l'acide et les levures de l'alcool — les deux permettent une meilleure conservation de l'aliment."},
+  ],
+  "Conservateurs chimiques": [
+    {q:"Le chlorure de sodium (sel) est un conservateur de nature :",opts:["Organique","Minérale","Biologique","Physique"],ans:1,exp:"Le sel (NaCl) est classé parmi les conservateurs de nature minérale. Il possède des propriétés inhibitrices."},
+    {q:"Les nitrates et nitrites inhibent en particulier :",opts:["Aspergillus niger","Clostridium botulinum et sa toxine","Salmonella typhi","Les levures uniquement"],ans:1,exp:"Nitrates/nitrites (Na ou K) inhibent spécifiquement Clostridium botulinum et empêchent la production de sa toxine."},
+    {q:"Les levures sont plus résistantes que les moisissures à :",opts:["L'acide sorbique","L'anhydride sulfureux et les sulfites","L'acide benzoïque","Le chlorure de sodium"],ans:1,exp:"L'anhydride sulfureux et les sulfites inhibent bactéries et moisissures mais les levures leur sont plus résistantes."},
+    {q:"L'acide sorbique est principalement :",opts:["Anti-levure exclusif","Antimoisissure efficace, actif aussi sur levures et bactéries sporulées dont Clostridium botulinum","Antiviral","Conservateur minéral"],ans:1,exp:"L'acide sorbique est antimoisissure très efficace, son action s'étend aux levures et aux bactéries sporulées dont Clostridium botulinum."},
+    {q:"L'acide benzoïque et ses dérivés sont actifs surtout contre :",opts:["Les moisissures uniquement","Les bactéries et les levures","Les bactéries thermorésistantes","Les virus"],ans:1,exp:"L'acide benzoïque et ses dérivés sont surtout actifs contre les bactéries et les levures."},
+    {q:"Les conservateurs organiques incluent (citer 2 exemples) :",opts:["NaCl et nitrates","Acide sorbique et acide benzoïque","Sulfites et anhydride sulfureux","Acide phosphorique et soude"],ans:1,exp:"Conservateurs organiques : acide sorbique, acide benzoïque et dérivés, acide citrique, acide ascorbique. Les minéraux sont NaCl, nitrates/nitrites, sulfites."},
+  ],
+  "BPH — Dangers alimentaires": [
+    {q:"Un danger alimentaire est défini comme :",opts:["Tout corps étranger visible","Tout agent biologique, chimique ou physique pouvant avoir un effet néfaste sur la santé","Tout microbe présent dans l'aliment","Tout changement de couleur du produit"],ans:1,exp:"Définition officielle : agent biologique, chimique ou physique présent dans un produit alimentaire pouvant avoir un effet néfaste sur la santé."},
+    {q:"Lequel est un danger PHYSIQUE ?",opts:["Salmonelle","Résidu de pesticide","Arêtes de poisson","Norovirus"],ans:2,exp:"Dangers physiques : verre, plastique dur, aiguilles, bijoux, arêtes de poisson, os, bois."},
+    {q:"Les résidus de médicaments vétérinaires sont classés comme :",opts:["Danger physique","Danger chimique","Danger biologique","Danger radiologique"],ans:1,exp:"Résidus de médicaments vétérinaires, pesticides et résidus de nettoyage/désinfection sont des dangers chimiques."},
+    {q:"L'Anisakis est un exemple de :",opts:["Bactérie pathogène","Virus alimentaire","Parasite alimentaire","Moisissure toxinogène"],ans:2,exp:"Anisakis est un parasite (nématode) retrouvé dans les poissons — danger biologique de type parasite."},
+    {q:"Staphylococcus aureus et Salmonelle sont des exemples de :",opts:["Dangers physiques","Dangers chimiques","Dangers biologiques (bactéries)","Contaminants chimiques"],ans:2,exp:"Staphylococcus aureus et Salmonelle sont des bactéries pathogènes — dangers biologiques."},
+    {q:"Norovirus et Rotavirus sont classés comme :",opts:["Parasites","Bactéries","Virus alimentaires","Moisissures"],ans:2,exp:"Norovirus et Rotavirus sont des virus — ils font partie des dangers biologiques."},
+    {q:"Quels sont les 3 objectifs de la maîtrise de l'hygiène en IAA ?",opts:["Sanitaire, social, environnemental","Sanitaire, économique, réglementaire","Physique, chimique, biologique","Production, qualité, profit"],ans:1,exp:"3 objectifs : sanitaire (éviter maladies), économique (éviter pertes, image de marque), réglementaire (loi 28-07 au Maroc)."},
+    {q:"La loi marocaine sur la sécurité alimentaire est :",opts:["Loi 07-28","Loi 28-07","Loi 22-80","Loi 13-83"],ans:1,exp:"Au Maroc, c'est la loi 28-07 qui constitue l'exigence réglementaire en matière d'hygiène alimentaire."},
+    {q:"L'hygiène alimentaire est définie comme :",opts:["L'absence totale de micro-organismes","L'ensemble des conditions et mesures nécessaires pour assurer la fabrication des produits alimentaires sans danger","Le nettoyage des locaux uniquement","La formation du personnel"],ans:1,exp:"Hygiène alimentaire = ensemble des conditions et mesures nécessaires pour assurer la fabrication des produits alimentaires sans danger."},
+  ],
+  "Méthode des 5M": [
+    {q:"Les 5M de la méthode d'hygiène sont :",opts:["Matières, Machines, Milieu, Main d'œuvre, Management","Milieu, Main d'œuvre, Matières premières, Matériel et équipement, Méthodes de travail","Méthodes, Mesures, Matériaux, Machines, Milieu","Matières, Maintenance, Méthodes, Milieu, Mesures"],ans:1,exp:"Les 5M : Milieu, Main d'œuvre, Matières premières ou produits, Matériel et équipement, Méthodes de travail."},
+    {q:"Le diagramme des 5M est aussi appelé :",opts:["Diagramme de DEMING","Diagramme d'ISHIKAWA","Diagramme de GANTT","Diagramme de PARETO"],ans:1,exp:"Diagramme 5M = diagramme d'Ishikawa = diagramme de causes/effets = diagramme en arêtes de poisson."},
+    {q:"Quel est le rôle principal du diagramme des 5M ?",opts:["Planifier la production","Représenter visuellement un problème et ses causes pour trouver une solution","Contrôler la qualité microbiologique","Gérer les stocks"],ans:1,exp:"Le diagramme 5M est un outil visuel de représentation d'un problème et de ses causes. En identifiant domaines et causes, il facilite la recherche de solutions."},
+    {q:"Dans l'exercice du cours (lait pasteurisé avec E. coli), quel type de danger a été identifié ?",opts:["Danger physique","Danger chimique","Danger biologique","Danger radiologique"],ans:2,exp:"E. coli est une bactérie — c'est donc un danger biologique."},
+    {q:"Dans la méthode AMER (méthodes en IAA), que signifie le 'E' ?",opts:["Évacuation","Élimination des contaminants","Extraction","Évaluation"],ans:1,exp:"AMER = Apports évités + Multiplication évitée + Élimination des contaminants + Recontamination empêchée."},
+  ],
+  "M1 — Matières premières": [
+    {q:"Pourquoi la réception des matières premières est un poste clé ?",opts:["C'est le poste le moins contrôlé","Un produit de mauvaise qualité à l'arrivée aura un impact négatif sur le produit fini","La traçabilité n'est pas requise","Le coût seul est le critère"],ans:1,exp:"Un produit de mauvaise qualité à la réception impacte directement la qualité du produit fini — la réception est donc un poste clé de l'IAA."},
+    {q:"Lors de la réception d'une charcuterie, quels contrôles sont effectués ? (citer 3)",opts:["Couleur, goût, prix","DLC, quantitatif, qualitatif et température","Poids, taille, couleur","Prix, délai, emballage"],ans:1,exp:"4 contrôles à la réception : DLC (date limite de consommation), contrôle quantitatif, contrôle qualitatif (origine, agréments, emballages), contrôle de température."},
+    {q:"FEFO signifie :",opts:["First Entry, First Out","First Expired, First Out","Final Exit, Final Output","Fresh Entry, Fresh Out"],ans:1,exp:"FEFO = First Expired, First Out. FIFO = First In, First Out. Ces systèmes de rotation de stock doivent être respectés."},
+    {q:"Toute eau entrant en contact avec le produit doit être :",opts:["Filtrée uniquement","De qualité potable","Traitée aux UV","Adoucie uniquement"],ans:1,exp:"Toute eau en contact avec le produit (matière première ou indirectement via N&D) doit être de qualité potable."},
+    {q:"La vapeur utilisée en IAA doit être produite à partir de :",opts:["N'importe quelle eau","Une eau potable adoucie","Une eau déionisée uniquement","Une eau recyclée"],ans:1,exp:"La vapeur est produite à partir d'une eau potable adoucie."},
+    {q:"L'air comprimé en IAA doit être :",opts:["Non traité","Filtré avant utilisation","Chauffé à 80°C","Enrichi en CO2"],ans:1,exp:"L'air comprimé doit être filtré avant utilisation pour éviter toute contamination."},
+  ],
+  "M2 — Matériel et équipements": [
+    {q:"Le bois comme matériau de contact alimentaire est :",opts:["Autorisé si traité","Interdit","Autorisé pour les produits secs","Recommandé pour les découpes"],ans:1,exp:"Le bois est interdit pour les surfaces en contact avec les aliments — il est poreux, difficile à nettoyer, accumule les micro-organismes."},
+    {q:"Quels matériaux sont préférés pour les surfaces alimentaires ?",opts:["Bois et plastique","Verre, inox et aluminium","Plastique et caoutchouc","Béton et résine"],ans:1,exp:"Verre, inox et aluminium sont préférés car plus faciles à nettoyer. Le plastique est acceptable mais moins bon. Le bois est interdit."},
+    {q:"La séparation minimale machine-mur selon le Codex Alimentarius est :",opts:["10 cm","20 cm","45 cm","1 m"],ans:2,exp:"Selon le Codex Alimentarius : séparation machine-mur minimum 45 cm pour faciliter le nettoyage."},
+    {q:"Le matériel doit être surélevé d'au moins __ du sol :",opts:["5 cm","10 cm","20 cm","50 cm"],ans:2,exp:"Les équipements doivent être élevés d'au moins 20 cm au-dessus du sol pour éviter l'accumulation de saleté."},
+    {q:"Après une réparation d'un équipement en contact avec le produit, il faut obligatoirement :",opts:["Redémarrer immédiatement","Contrôles rigoureux pour éliminer tout résidu + nettoyage et désinfection","Attendre 24h","Informer seulement le responsable"],ans:1,exp:"Après chaque entretien/réparation : contrôle rigoureux + élimination des résidus ou outils + nettoyage et désinfection."},
+    {q:"Le matériel doit être conçu sans :",opts:["Surfaces lisses","Angles aigus, coins, angles morts — et facilement démontable","Écoulement des eaux","Rugosité minimale"],ans:1,exp:"Conception correcte : sans angle aigu, sans coins, sans angle mort, facilement démontable, facile à nettoyer, accessible."},
+  ],
+  "M3 — Milieu (locaux et environnement)": [
+    {q:"L'usine agroalimentaire doit être implantée :",opts:["Près d'une ferme","Loin des sources de contamination (mares, ordures, animaux)","Dans un centre-ville","Sans contrainte particulière"],ans:1,exp:"Les industries alimentaires doivent être loin de toute source de contamination et ne pas nuire au voisinage (ni animaux, ni mares, ni ordures)."},
+    {q:"La marche en avant consiste à :",opts:["Progresser du propre vers le sale","Progresser du sale vers le propre, sans retour en arrière ni croisement","Alterner entre zones propres et sales","Travailler uniquement en zones isolées"],ans:1,exp:"Marche en avant = flux unidirectionnel du zone sale vers zone propre, sans retour ni croisement — principe fondamental pour éviter les contaminations croisées."},
+    {q:"La pente recommandée pour les sols de l'atelier est de :",opts:["0,5%","1%","2%","5%"],ans:1,exp:"La pente du sol doit être de 1% pour permettre l'évacuation des eaux au sol via des siphons grillagés."},
+    {q:"Les murs et sols des locaux alimentaires doivent être :",opts:["Rugueux pour éviter les glissades","Étanches, résistants, lisses, clairs et lavables","Peints en rouge","Recouverts de bois"],ans:1,exp:"Sols, murs, plafonds, portes et fenêtres : matériaux étanches, résistants, lisses, clairs et lavables."},
+    {q:"Un cafard peut porter jusqu'à __ bactéries :",opts:["1 000","100 000","1 000 000","14 000 000"],ans:3,exp:"Un cafard peut porter jusqu'à 14 000 000 de bactéries dont certaines peuvent être dangereuses."},
+    {q:"Les désinsectiseurs (pièges à insectes volants) doivent avoir des tubes :",opts:["En plastique","En verre incassable","En métal","En bois"],ans:1,exp:"Les tubes des désinsectiseurs doivent être en verre incassable pour éviter tout fragment dans les produits."},
+    {q:"La gestion des déchets en IAA impose :",opts:["Des poubelles ouvertes pour faciliter l'accès","Des poubelles fermées et étanches dans un local spécifique fermé","Des déchets mélangés pour économiser l'espace","Pas de règle particulière"],ans:1,exp:"Poubelles fermées et étanches, local spécifique fermé. Les effluents liquides doivent être maîtrisés pour limiter les pollutions."},
+    {q:"La ventilation des locaux IAA sert à :",opts:["Uniquement refroidir les employés","Renouveler l'air intérieur + filtrer l'air extérieur pour éliminer les contaminants","Sécher les produits","Circuler les odeurs"],ans:1,exp:"2 aspects : renouveler l'air intérieur (éliminer fumées, particules) + filtrer l'air extérieur (éliminer contaminants)."},
+  ],
+  "M4/M5 — Main d'œuvre et méthodes": [
+    {q:"Selon le cours, le personnel IAA doit être (formule du cours) :",opts:["Rapide, efficace, ponctuel","Propre, en bonne santé, formé à l'hygiène et formé à son poste","Expérimenté, productif, autonome","Formé uniquement à son poste technique"],ans:1,exp:"Le personnel doit être propre, en bonne santé, formé/hygiène et formé/poste. Ni sale, ni malade, ni ignorant l'hygiène, ni confus sur les techniques."},
+    {q:"Quand faut-il se laver les mains ? (citer une obligation du cours)",opts:["Toutes les 2 heures","Après les toilettes, après contact avec produits crus ou matériaux contaminants, avant d'entamer toute manipulation","Uniquement avant le déjeuner","Une fois par journée de travail"],ans:1,exp:"Lavage des mains : avant toute manipulation, immédiatement après les toilettes, après avoir manipulé un matériau potentiellement contaminé, après toute activité contaminante."},
+    {q:"L'usage de gants :",opts:["Dispense du lavage des mains","Ne dispense pas du lavage des mains — les gants doivent être changés après toute activité contaminante","Remplace totalement le lavage des mains","Est interdit en production alimentaire"],ans:1,exp:"L'usage de gants ne dispense PAS du lavage des mains. Changer de gants après toute activité contaminante."},
+    {q:"Un pansement perdu en zone de production doit :",opts:["Être ignoré s'il est de couleur claire","Être immédiatement signalé au supérieur hiérarchique","Être cherché uniquement en fin de journée","Provoquer l'arrêt immédiat de l'usine"],ans:1,exp:"Tout pansement perdu doit être immédiatement signalé au supérieur hiérarchique. Les pansements doivent être de couleur vive et détectables par détecteur de métaux."},
+    {q:"Il est strictement INTERDIT en zone de transformation alimentaire de :",opts:["Porter une montre","Fumer, manger, mâcher et porter des bijoux (sauf impératifs religieux/médicaux)","Parler à ses collègues","Utiliser des gants"],ans:1,exp:"Strictement interdit : fumer, manger, mâcher, porter bijoux (sauf religieux/ethniques/médicaux), vernis à ongles, faux ongles, faux cils, outils d'écriture derrière les oreilles."},
+    {q:"Les vestiaires du personnel doivent être équipés :",opts:["D'un seul casier par personne","D'armoires à double compartiment (vêtements de travail / vêtements de ville) et de douches","D'un seul type de casier","D'un réfrigérateur pour les repas"],ans:1,exp:"Vestiaires avec armoires à double compartiment (vêtements de travail séparés des vêtements de ville) et douches en nombre suffisant."},
+    {q:"Selon la méthode AMER, pour éviter la multiplication microbienne en atelier, il faut :",opts:["Travailler vite uniquement","Atelier réfrigéré, organisé, chaîne du froid maintenue","Utiliser des désinfectants en permanence","Filtrer l'air constamment"],ans:1,exp:"Les bactéries se multiplient si elles ont le temps et la température : atelier réfrigéré + organisé + chaîne du froid maintenue. La composition du produit (Aw, sel, pH) peut aussi limiter la multiplication."},
+  ],
+  "Nettoyage & Désinfection — définitions": [
+    {q:"Quelle est la différence entre nettoyage et désinfection ?",opts:["Deux termes synonymes","Nettoyage = élimination des souillures physiques ; désinfection = élimination/réduction des micro-organismes","Nettoyage = chimique, désinfection = mécanique","Nettoyage est optionnel, désinfection est obligatoire"],ans:1,exp:"Nettoyage = retirer résidus/souillures, surface visuellement propre. Désinfection = éliminer micro-organismes/virus indésirables. La désinfection ne peut être efficace qu'après nettoyage."},
+    {q:"Une surface 'chimiquement propre' signifie :",opts:["Absence de micro-organismes","Absence de souillures visibles","Absence de résidus chimiques liés aux opérations de production et de N&D","Traitée avec un désinfectant puissant"],ans:2,exp:"3 types de propreté : physique (absence de souillures), microbiologique (niveau acceptable de micro-organismes), chimique (absence de résidus chimiques de production ou de N&D)."},
+    {q:"La souillure est constituée de :",opts:["Uniquement des micro-organismes","Composés organiques (lipides, protéines, glucides) + minéraux (sels, rouille) + germes microbiens","Uniquement des graisses","Uniquement des sels minéraux"],ans:1,exp:"La souillure est un complexe : composés organiques (lipides, protéines, glucides) + minéraux (sels, rouille) + germes microbiens."},
+    {q:"Un détergent est une molécule :",opts:["Exclusivement acide","Amphiphile (tête polaire hydrophile + queue apolaire hydrophobe)","Exclusivement alcaline","Sans activité sur les graisses"],ans:1,exp:"Les détergents sont des molécules amphiphiles avec une tête polaire (hydrophile) et une queue apolaire (hydrophobe) — c'est cette structure qui permet l'élimination des souillures."},
+    {q:"Le détergent alcalin élimine :",opts:["Les souillures minérales (tartre, calcaire)","Les souillures organiques (graisses, protéines)","Les spores bactériennes","Les virus uniquement"],ans:1,exp:"Détergent alcalin → souillures organiques. Détergent acide → souillures minérales. Détergent neutre → usage manuel doux."},
+    {q:"La composition d'un détergent alcalin inclut :",opts:["Un acide fort uniquement","Une base (ex : NaOH) pour souillures organiques + parfois un acide et/ou une enzyme spécifique","Uniquement des enzymes","Uniquement du chlore"],ans:1,exp:"Composition détergent : base (NaOH) pour souillures organiques + acide phosphorique pour souillures minérales + parfois enzymes spécifiques (ex : lipase)."},
+  ],
+  "Nettoyage & Désinfection — paramètres et produits": [
+    {q:"La règle TACT signifie :",opts:["Technique, Application, Contrôle, Traçabilité","Température + Action mécanique + Concentration + Temps","Trempage, Action, Contrôle, Test","Type, Application, Concentration, Température"],ans:1,exp:"TACT = Température (40–50°C) + Action mécanique (brossage, jet haute pression) + Concentration en détergent + Temps de contact (10–30 min). C'est le cercle/roue de Sinner."},
+    {q:"Une concentration trop élevée en détergent :",opts:["Améliore significativement les résultats","Ne donne pas de meilleurs résultats et complique le rinçage avec risque de traces","Raccourcit le temps de nettoyage","Élimine les spores"],ans:1,exp:"Concentration trop élevée : perte de produit, résultats non améliorés, rinçage plus délicat, risques de traces. Concentration trop faible : résultats insuffisants."},
+    {q:"L'action mécanique en nettoyage permet de :",opts:["Remplacer totalement le détergent","Favoriser le contact souillure/détergent et décrocher les souillures adhérentes","Stériliser les surfaces","Neutraliser les acides"],ans:1,exp:"L'action mécanique (brossage, raclage, turbulence/jet haute pression) favorise le contact souillure/détergent et décroche les souillures adhérentes."},
+    {q:"Les principaux désinfectants en industrie alimentaire sont :",opts:["Acides organiques et bases fortes","Composés chlorés et ammoniums quaternaires","UV et ozone uniquement","Alcool et vinaigre"],ans:1,exp:"En IAA, les composés chlorés et les ammoniums quaternaires constituent les principaux types de désinfectants."},
+    {q:"Les composés chlorés sont :",opts:["Coûteux et peu efficaces","Peu coûteux et efficaces, mais corrosifs à dose élevée et sensibles aux souillures","Sans inconvénient","Moussants uniquement"],ans:1,exp:"Produits chlorés : peu coûteux + efficaces. Inconvénients : corrosifs à dose élevée et en milieu acide, sensibles à la présence de souillures, mauvais goûts."},
+    {q:"Les ammoniums quaternaires ont comme avantage :",opts:["Peu coûteux","Ils sont à la fois détergent et désinfectant","Non moussants","Sporicides"],ans:1,exp:"Ammoniums quaternaires : avantage = détergent ET désinfectant. Inconvénients : plus coûteux, moussants, nécessité d'un bon rinçage."},
+    {q:"L'eau chaude à 82°C pendant 20 min comme désinfectant a comme inconvénient :",opts:["Trop coûteuse","Non sporicide, entartre, brûlures des mains","Inefficace sur les bactéries","Laisse des résidus chimiques"],ans:1,exp:"Eau chaude (82°C × 20 min) : avantages = pas de résidus, pas cher, efficace. Inconvénients = non sporicide, entartre, risque de brûlures des mains."},
+    {q:"Le facteur déterminant pour choisir un désinfectant est :",opts:["Le prix uniquement","Plusieurs facteurs : compatibilité équipements, toxicité, température, durée de contact, concentration, domaine d'activité","La couleur du produit","L'odeur"],ans:1,exp:"Sélection du désinfectant selon : compatibilité équipements, toxicité, température, durée de contact, concentration, domaine d'activité."},
+  ],
+  "Nettoyage & Désinfection — protocoles": [
+    {q:"Le protocole complet N&D en 7 étapes est :",opts:["Pré-rinçage → nettoyage acide → rinçage → nettoyage alcalin → rinçage → désinfection → rinçage final","Pré-rinçage → nettoyage alcalin → rinçage → nettoyage acide → rinçage → désinfection → rinçage final","Désinfection → nettoyage → rinçage × 5","Nettoyage → rinçage → désinfection × 2"],ans:1,exp:"7 étapes : 1-Pré-rinçage 2-Nettoyage alcalin 3-Rinçage intermédiaire 4-Nettoyage acide 5-Rinçage intermédiaire 6-Désinfection 7-Rinçage final."},
+    {q:"Peut-on mélanger un détergent et un désinfectant ?",opts:["Oui pour gagner du temps","Non, jamais — incompatibles, peuvent s'inactiver mutuellement","Oui si T > 60°C","Oui si l'un est acide et l'autre alcalin"],ans:1,exp:"Il ne faut JAMAIS mélanger un détergent et un désinfectant — risque d'inactivation mutuelle ou de réactions dangereuses."},
+    {q:"Le N&D en 3 étapes est efficace uniquement si :",opts:["La surface est en inox","Le degré de souillure est relativement bas","La température est > 60°C","Le personnel est formé"],ans:1,exp:"N&D en 3 étapes (pré-rinçage + N&D simultané + rinçage final) : efficace uniquement si le degré de souillure est faible. Gain en temps, énergie, main d'œuvre et eau."},
+    {q:"Le NEP (Nettoyage En Place) permet de :",opts:["Nettoyer uniquement les surfaces extérieures","Nettoyer différents équipements sans les démonter avec intervention réduite de l'opérateur","Remplacer la désinfection","Nettoyer les opérateurs"],ans:1,exp:"NEP (CIP — Clean In Place) : méthode automatisée — nettoyer équipements sans les démonter, intervention opérateur réduite."},
+    {q:"La méthode de nettoyage semi-automatisée :",opts:["Ne nécessite aucune intervention humaine","Est semblable au NEP mais avec une intervention de l'opérateur plus importante","Est entièrement manuelle","Est uniquement le trempage"],ans:1,exp:"Semi-automatisée : semblable à l'automatisée (NEP/CIP) mais l'intervention de l'opérateur est plus importante (ex : vaporisateur haute pression)."},
+    {q:"La méthode de nettoyage manuelle est :",opts:["Toujours la méthode recommandée","Dépendante de l'opérateur — la méthode doit être clairement définie","Automatique","Réservée aux grandes surfaces"],ans:1,exp:"Méthode manuelle : dépendante de l'opérateur, la méthode doit être clairement définie. Exemples : trempage + brossage, démontage des équipements."},
+  ],
+  "Contrôle qualité et plan N&D": [
+    {q:"Le contrôle visuel du nettoyage est :",opts:["Facultatif si la désinfection a été faite","Indispensable, simple et rapide — 'si sale, la microbiologie est inutile'","Suffisant à lui seul pour valider la désinfection","Réalisé uniquement en laboratoire"],ans:1,exp:"Contrôle visuel et au toucher : indispensable, simple et rapide. Si la surface est encore visiblement sale, les analyses microbiologiques n'ont aucun sens."},
+    {q:"L'ATP-métrie permet de :",opts:["Identifier les espèces bactériennes","Contrôler rapidement la qualité du N&D en mesurant l'ATP des cellules vivantes par fluorescence","Mesurer la concentration en détergent résiduel","Détecter les résidus d'antibiotiques"],ans:1,exp:"ATP-métrie : mesure l'ATP (Adénosine Triphosphate) présent dans toutes les cellules vivantes par fluorescence. Méthode rapide mais peu spécifique (mesure tout l'ATP = matière organique + microbes vivants)."},
+    {q:"L'ATP-métrie est peu spécifique car :",opts:["Elle ne fonctionne pas sur les surfaces en inox","Elle mesure tout l'ATP (matière organique + microbes vivants), pas uniquement microbien","Elle est trop lente","Elle nécessite un laboratoire spécialisé"],ans:1,exp:"Peu spécifique : l'ATP-métrie mesure tout l'ATP présent (celui de la matière organique résiduelle + celui des micro-organismes vivants) — elle ne distingue pas les deux."},
+    {q:"Pour contrôler la neutralité de l'eau de rinçage, on mesure :",opts:["La température","Le pH","La turbidité","La concentration en chlore"],ans:1,exp:"La neutralité de l'eau de rinçage (pH neutre) vérifie l'efficacité du rinçage — s'assurer qu'il n'y a plus de résidus de détergent acide ou alcalin."},
+    {q:"Le plan de N&D doit déterminer (citer 5 éléments) :",opts:["Uniquement les produits et les doses","Local/matériel, méthode/outillage, fréquence, TACT, responsable, contrôles et enregistrements","Seulement la fréquence et le responsable","Uniquement les contrôles microbiologiques"],ans:1,exp:"Le plan de N&D doit définir : local/matériel/équipement, comment (méthode + outillage), fréquence, TACT, responsable (qui signe), contrôles d'efficacité, enregistrements."},
+    {q:"L'empreinte sur gélose (contact plate) permet de :",opts:["Mesurer la concentration en ATP","Rechercher des micro-organismes sur une surface — 2 géloses différentes si 2 types de micro-organismes cherchés","Neutraliser les résidus chimiques","Contrôler la température de désinfection"],ans:1,exp:"Empreinte sur gélose : les lames recouvertes de gélose nutritive sont appliquées sur la surface — permet de rechercher des micro-organismes. 2 géloses différentes si 2 types recherchés."},
+    {q:"Les 3 types de contrôle qualité après N&D sont :",opts:["Olfactif, visuel, thermique","Visuel, chimique, microbiologique","Physique, chimique, biologique","Rapide, moyen, long terme"],ans:1,exp:"3 types de contrôle après N&D : Contrôle Visuel + Contrôle Chimique + Contrôles Microbiologiques. Les résultats doivent être enregistrés."},
+  ],
+  "Analyse microbiologique": [
+    {q:"Les 4 grandes étapes d'une analyse microbiologique sont :",opts:["Lavage → Culture → Coloration → Identification","Prélèvement et préparation → Ensemencement → Incubation → Lecture des résultats","Dilution → Culture → Observation → Rapport","Stérilisation → Culture → Comptage → Rapport"],ans:1,exp:"4 étapes : 1) Prélèvement et préparation de l'échantillon 2) Ensemencement 3) Incubation 4) Lecture des résultats (comptage)."},
+    {q:"La flore mésophile aérobie totale (FMAT) se multiplie à :",opts:["0 à 4°C","20 à 45°C (optimum 30–37°C) en présence d'oxygène","60 à 80°C","100°C et plus"],ans:1,exp:"FMAT = ensemble des micro-organismes se multipliant à 20–45°C avec optimum 30–37°C, en présence d'oxygène."},
+    {q:"Le milieu PCA est utilisé pour :",opts:["Dénombrer les coliformes","Isoler les Salmonelles","Dénombrer la flore mésophile aérobie totale (FMAT)","Cultiver les virus"],ans:2,exp:"PCA (Plate Count Agar) = gélose pour dénombrement standard de la FMAT. Incubation : 72 ± 3h à 30 ± 1°C."},
+    {q:"Le stomacher permet de :",opts:["Stériliser les milieux de culture","Broyer et homogénéiser un échantillon solide dans un sac stérile","Compter les colonies","Filtrer les liquides"],ans:1,exp:"Le stomacher broie et homogénéise des échantillons solides (viande, etc.) dans un sac stérile avant l'ensemencement."},
+    {q:"La hotte à flux laminaire sert à :",opts:["Stériliser les milieux de culture","Incuber les boîtes de Pétri","Travailler dans des conditions aseptiques","Refroidir les échantillons"],ans:2,exp:"La hotte à flux laminaire crée un environnement aseptique (flux d'air filtré HEPA) permettant de travailler sans contamination extérieure."},
+    {q:"L'autoclave est utilisé pour :",opts:["Homogénéiser les échantillons","Stériliser les milieux de culture et le matériel","Compter les colonies","Observer les micro-organismes"],ans:1,exp:"L'autoclave stérilise par vapeur d'eau sous pression (typiquement 121°C, 15 min) — milieux de culture, verrerie, matériel."},
+    {q:"La durée d'incubation pour la FMAT sur PCA est :",opts:["24h à 37°C","48h à 25°C","72 ± 3h à 30 ± 1°C","96h à 20°C"],ans:2,exp:"Incubation FMAT sur PCA : 72 ± 3 heures à 30 ± 1°C."},
+  ]
+};
+
+// Flatten questions
+const allThemes = Object.keys(THEMES);
+let masterList = [];
+allThemes.forEach(th => {
+  THEMES[th].forEach(q => {
+    masterList.push({...q, theme: th});
+  });
+});
+
+let currentList = [];
+let current = 0;
+let answers = [];
+let activeTheme = 'all';
+
+function buildLanding() {
+  const grid = document.getElementById('chapters-grid');
+  allThemes.forEach(th => {
+    const chip = document.createElement('div');
+    chip.className = 'chapter-chip';
+    chip.innerHTML = `<span class="dot"></span>${th} <span style="margin-left:auto;color:var(--text3);font-size:11px">${THEMES[th].length}Q</span>`;
+    grid.appendChild(chip);
+  });
+}
+
+function startQuiz(mode) {
+  if (mode === 'random') {
+    currentList = shuffle([...masterList]);
+  } else {
+    currentList = [...masterList];
+  }
+  answers = new Array(currentList.length).fill(null);
+  current = 0;
+  activeTheme = 'all';
+  document.getElementById('landing').style.display = 'none';
+  document.getElementById('quiz-area').style.display = 'block';
+  buildThemeBar();
+  buildNavGrid();
+  render();
+}
+
+function startTheme(th) {
+  currentList = [...(THEMES[th] || masterList)].map(q => ({...q, theme: th}));
+  answers = new Array(currentList.length).fill(null);
+  current = 0;
+  document.getElementById('landing').style.display = 'none';
+  document.getElementById('quiz-area').style.display = 'block';
+  buildThemeBar();
+  buildNavGrid();
+  render();
+}
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function buildThemeBar() {
+  const bar = document.getElementById('theme-bar');
+  bar.innerHTML = '';
+  const all = document.createElement('button');
+  all.className = 'theme-tab active';
+  all.textContent = 'Toutes';
+  all.onclick = () => filterTheme('all');
+  bar.appendChild(all);
+  allThemes.forEach(th => {
+    const btn = document.createElement('button');
+    btn.className = 'theme-tab';
+    btn.textContent = th;
+    btn.onclick = () => filterTheme(th);
+    bar.appendChild(btn);
+  });
+}
+
+function filterTheme(th) {
+  activeTheme = th;
+  document.querySelectorAll('.theme-tab').forEach((b, i) => {
+    b.classList.toggle('active', i === 0 ? th === 'all' : allThemes[i-1] === th);
+  });
+  const idx = th === 'all'
+    ? 0
+    : currentList.findIndex(q => q.theme === th);
+  if (idx >= 0) { current = idx; render(); }
+}
+
+function buildNavGrid() {
+  const grid = document.getElementById('q-nav-grid');
+  grid.innerHTML = '';
+  currentList.forEach((_, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'q-nav-btn' + (i === 0 ? ' current' : '');
+    btn.id = 'nav-btn-' + i;
+    btn.textContent = i + 1;
+    btn.onclick = () => { current = i; render(); };
+    grid.appendChild(btn);
+  });
+}
+
+function updateNavGrid() {
+  currentList.forEach((_, i) => {
+    const btn = document.getElementById('nav-btn-' + i);
+    if (!btn) return;
+    btn.className = 'q-nav-btn';
+    if (i === current) btn.classList.add('current');
+    else if (answers[i] !== null) {
+      btn.classList.add(answers[i] === currentList[i].ans ? 'ok' : 'ko');
+    }
+  });
+}
+
+function render() {
+  const q = currentList[current];
+  const answered = answers[current] !== null;
+  const correct = answered && answers[current] === q.ans;
+
+  // Progress
+  const pct = Math.round(((current + 1) / currentList.length) * 100);
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-label').textContent = `${current + 1} / ${currentList.length}`;
+
+  // Card
+  let optHtml = '';
+  q.opts.forEach((o, i) => {
+    let cls = 'option';
+    if (answered) {
+      if (i === q.ans) cls += ' correct';
+      else if (i === answers[current]) cls += ' wrong';
+    }
+    optHtml += `<button class="${cls}" onclick="choose(${i})" ${answered ? 'disabled' : ''}><span class="opt-letter">${'ABCD'[i]}</span><span>${o}</span></button>`;
+  });
+
+  let feedbackHtml = '';
+  if (answered) {
+    feedbackHtml = `<div class="feedback ${correct ? 'correct' : 'wrong'}">
+      <span class="feedback-icon">${correct ? '✓' : '✗'}</span>
+      <span><strong>${correct ? 'Correct !' : 'Incorrect.'}</strong> ${q.exp}</span>
+    </div>`;
+  }
+
+  document.getElementById('q-container').innerHTML = `
+    <div class="q-card ${answered ? (correct ? 'answered-correct' : 'answered-wrong') : ''}">
+      <div class="q-meta">
+        <span class="q-num">Q${current + 1}</span>
+        <span class="q-theme-badge">${q.theme}</span>
+      </div>
+      <div class="q-text">${q.q}</div>
+      <div class="options">${optHtml}</div>
+      ${feedbackHtml}
+    </div>`;
+
+  // Nav buttons
+  document.getElementById('btn-prev').disabled = current === 0;
+  document.getElementById('btn-next').disabled = current === currentList.length - 1;
+  const done = answers.filter(a => a !== null).length;
+  document.getElementById('nav-info').textContent = `${done} répondue(s) sur ${currentList.length}`;
+
+  // Stats
+  const ok = answers.filter((a, i) => a === currentList[i].ans).length;
+  const ko = answers.filter((a, i) => a !== null && a !== currentList[i].ans).length;
+  const skip = currentList.length - done;
+  document.getElementById('stat-ok').textContent = ok;
+  document.getElementById('stat-ko').textContent = ko;
+  document.getElementById('stat-skip').textContent = skip;
+  document.getElementById('stat-pct').textContent = done > 0 ? Math.round(ok / done * 100) + '%' : '—';
+
+  updateNavGrid();
+
+  // Scroll nav into view
+  const navBtn = document.getElementById('nav-btn-' + current);
+  if (navBtn) navBtn.scrollIntoView({ block: 'nearest' });
+}
+
+function choose(i) {
+  if (answers[current] !== null) return;
+  answers[current] = i;
+  render();
+}
+
+function go(d) {
+  current = Math.max(0, Math.min(currentList.length - 1, current + d));
+  render();
+}
+
+function showScore() {
+  document.getElementById('quiz-area').style.display = 'none';
+  document.getElementById('score-screen').style.display = 'block';
+
+  const total = currentList.length;
+  const ok = answers.filter((a, i) => a === currentList[i].ans).length;
+  const ko = answers.filter((a, i) => a !== null && a !== currentList[i].ans).length;
+  const skip = answers.filter(a => a === null).length;
+  const pct = Math.round(ok / total * 100);
+
+  document.getElementById('s-score').textContent = `${ok}/${total}`;
+  document.getElementById('s-pct').textContent = `${pct}% de bonnes réponses`;
+  document.getElementById('s-verdict').textContent = pct >= 80 ? '🎯 Excellent !' : pct >= 65 ? '👍 Bien !' : pct >= 50 ? '📚 À travailler' : '⚠️ Révision nécessaire';
+  document.getElementById('s-ok').textContent = ok;
+  document.getElementById('s-ko').textContent = ko;
+  document.getElementById('s-skip').textContent = skip;
+
+  // Theme breakdown
+  const themeStats = {};
+  currentList.forEach((q, i) => {
+    if (!themeStats[q.theme]) themeStats[q.theme] = { ok: 0, total: 0 };
+    themeStats[q.theme].total++;
+    if (answers[i] === q.ans) themeStats[q.theme].ok++;
+  });
+
+  let html = '<h3>Score par thème</h3>';
+  Object.entries(themeStats).forEach(([th, s]) => {
+    const p = Math.round(s.ok / s.total * 100);
+    const color = p >= 70 ? 'var(--green)' : p >= 50 ? 'var(--orange)' : 'var(--red)';
+    html += `<div class="tb-row">
+      <div class="tb-header">
+        <span class="tb-name">${th}</span>
+        <span class="tb-score" style="color:${color}">${s.ok}/${s.total} (${p}%)</span>
+      </div>
+      <div class="tb-bar-bg"><div class="tb-bar-fill" style="width:${p}%;background:${color}"></div></div>
+    </div>`;
+  });
+  document.getElementById('theme-breakdown').innerHTML = html;
+}
+
+function restartQuiz() {
+  answers = new Array(currentList.length).fill(null);
+  current = 0;
+  document.getElementById('score-screen').style.display = 'none';
+  document.getElementById('quiz-area').style.display = 'block';
+  buildNavGrid();
+  render();
+}
+
+function reviewWrong() {
+  const wrongList = currentList.filter((_, i) => answers[i] !== null && answers[i] !== currentList[i].ans);
+  if (wrongList.length === 0) { alert('Aucune erreur à réviser !'); return; }
+  currentList = wrongList;
+  answers = new Array(currentList.length).fill(null);
+  current = 0;
+  document.getElementById('score-screen').style.display = 'none';
+  document.getElementById('quiz-area').style.display = 'block';
+  buildNavGrid();
+  render();
+}
+
+function goLanding() {
+  document.getElementById('score-screen').style.display = 'none';
+  document.getElementById('landing').style.display = 'block';
+}
+
+buildLanding();
+</script>
+</body>
+</html>
